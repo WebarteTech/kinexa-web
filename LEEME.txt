@@ -1,0 +1,8 @@
+KINEXA - sitio web estatico para GitHub Pages (repositorio WebarteTech/kinexa-web)
+
+Contenido de esta carpeta (va todo en la raiz del repositorio):
+  index.html  CNAME  .nojekyll  favicon.svg  robots.txt
+  fonts/  img/  media/
+
+- CNAME ya tiene kinexa.webartetech.com (el mismo que el repositorio actual): no lo borres.
+- index.html reemplaza a la pagina "Proximamente".

@@ -1,59 +1,305 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KINEXA | Próximamente · WebArte-Tech</title>
-  <meta name="description" content="KINEXA: Gestión para consultorios de kinesiología. Próximamente, por WebArte-Tech.">
-  <link rel="canonical" href="https://kinexa.webartetech.com/">
-  <link rel="icon" type="image/png" href="https://webartetech.com/brand/favicon-32.png">
-  <meta name="theme-color" content="#0c0e14">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="WebArte-Tech">
-  <meta property="og:title" content="KINEXA · Próximamente">
-  <meta property="og:description" content="Gestión para consultorios de kinesiología">
-  <meta property="og:image" content="https://webartetech.com/brand/og-image.jpg">
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 32px 20px;
-      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-      color: #e8eaf0; line-height: 1.6;
-      background:
-        radial-gradient(circle at 85% 15%, rgba(224, 21, 127, 0.16), transparent 40%),
-        radial-gradient(circle at 10% 90%, rgba(34, 184, 214, 0.12), transparent 40%),
-        #0c0e14;
-    }
-    main { max-width: 640px; text-align: center; }
-    .logo { width: 72px; height: 72px; margin: 0 auto 26px; display: block; }
-    .etiqueta { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; color: #ff5fa8;
-      border: 1px solid rgba(255, 95, 168, 0.35); border-radius: 999px; padding: 5px 14px; }
-    h1 { margin: 18px 0 0; font-size: clamp(2.6rem, 8vw, 4rem); line-height: 1.05; letter-spacing: -0.03em; }
-    .lema { margin: 14px 0 0; font-size: 1.2rem; font-weight: 600;
-      background: linear-gradient(90deg, #ff4fa3, #3fcbe6); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .texto { margin: 18px auto 0; max-width: 520px; color: #a9afbf; }
-    .acciones { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-    .boton { display: inline-flex; align-items: center; padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; }
-    .primario { background: #c8106f; color: #fff; }
-    .primario:hover { background: #e0157f; }
-    .secundario { border: 1px solid rgba(255, 255, 255, 0.14); color: #e8eaf0; }
-    .secundario:hover { border-color: rgba(224, 21, 127, 0.5); }
-    footer { margin-top: 44px; font-size: 0.85rem; color: #6f7789; }
-    footer a { color: #a9afbf; text-decoration: none; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KINEXA · Gestión para consultorios de kinesiología</title>
+<meta name="description" content="KINEXA es un software de gestión para consultorios de kinesiología: agenda compartida, órdenes con cupo de sesiones, evolución clínica e informes de facturación por prestador.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KINEXA · Tu consultorio, en orden.">
+<meta property="og:description" content="KINEXA es un software de gestión para consultorios de kinesiología: agenda compartida, órdenes con cupo de sesiones, evolución clínica e informes de facturación por prestador.">
+<meta property="og:image" content="https://kinexa.webartetech.com/media/poster.jpg">
+<meta property="og:url" content="https://kinexa.webartetech.com/">
+<meta name="theme-color" content="#17394d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Fraunces;font-weight:600;font-display:swap;src:url(fonts/fraunces-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Fraunces;font-weight:700;font-display:swap;src:url(fonts/fraunces-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+body{margin:0}
+.video-sec{padding-block:72px}.video-sec h2{font-size:clamp(1.7rem,3vw,2.3rem);max-width:20em}.video-sec p.lead{color:var(--muted);margin-top:14px;max-width:38em}
+.video-sec video{width:100%;max-width:960px;display:block;margin-top:28px;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow);background:#17394d}
+.dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.contact .cta-row{margin-top:28px}.contact .btn.primary{background:var(--accent-band);border-color:var(--accent-band);color:#17394d}.contact .btn.ghost{color:#fff;border-color:#B9CBD1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Layout: una sola columna de lectura con franjas alternadas; capturas reales de la aplicación como protagonistas. */
+:root {
+  color-scheme: light;
+  --bg: #F3F0E8;
+  --fg: #17394D;
+  --muted: #4D6471;
+  --card: #FFFFFF;
+  --line: #D9D3C3;
+  --band: #17394D;
+  --band-fg: #FFFFFF;
+  --band-muted: #B9CBD1;
+  --accent: #44726A;
+  --accent-soft: #E1EBE6;
+  --on-accent: #FFFFFF;
+  --accent-band: #9CC7BD;
+  --shadow: 0 12px 32px rgba(23, 57, 77, .14);
+  --font-head: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-family: var(--font-head); font-weight: 600; line-height: 1.12; letter-spacing: -.005em; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+.wrap { max-width: 1160px; margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+.band .eyebrow { color: var(--accent-band); }
+
+/* cabecera */
+header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-head); font-weight: 700; font-size: 22px; letter-spacing: .14em; text-decoration: none; }
+.brand svg { width: 34px; height: 34px; flex: none; }
+header.top nav { display: flex; gap: 22px; font-size: 15px; font-weight: 500; flex-wrap: wrap; }
+header.top nav a { text-decoration: none; color: var(--muted); }
+header.top nav a:hover, header.top nav a:focus-visible { color: var(--fg); text-decoration: underline; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; padding-block: 36px 72px; }
+.hero h1 { font-size: clamp(2.5rem, 5.4vw, 4.2rem); font-weight: 600; }
+.hero .lead { font-size: 1.2rem; color: var(--muted); margin-top: 22px; max-width: 34em; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn { display: inline-block; padding: 13px 24px; border-radius: 12px; font-weight: 600; font-size: 16px; text-decoration: none; border: 2px solid var(--accent); }
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.btn.ghost { color: var(--accent); }
+.btn:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.shot { border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--card); }
+.hero .shot { width: 100%; }
+.demo-note { font-size: 14px; color: var(--muted); margin-top: 14px; }
+
+/* circuito */
+.band { background: var(--band); color: var(--band-fg); }
+.circuito { padding-block: 72px; }
+.circuito h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); max-width: 18em; }
+.steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin: 36px 0 0; padding: 0; list-style: none; counter-reset: paso; }
+.steps li { counter-increment: paso; border: 1px solid rgba(188, 208, 211, .3); border-radius: 12px; padding: 18px 16px; }
+.steps li::before { content: counter(paso); display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-band); color: var(--band); font-family: var(--font-body); font-weight: 600; font-size: 14px; margin-bottom: 12px; }
+.steps strong { display: block; font-family: var(--font-head); font-size: 19px; margin-bottom: 4px; }
+.steps span { font-size: 14.5px; color: var(--band-muted); line-height: 1.45; display: block; }
+
+/* funciones */
+.feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; padding-block: 64px; }
+.feature.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.feature.flip .copy { order: 2; }
+.feature h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); margin-bottom: 16px; }
+.feature p { color: var(--muted); }
+.feature ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.feature li { padding-left: 26px; position: relative; }
+.feature li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 10px; height: 10px; border-radius: 3px; background: var(--accent); }
+.shots-pair { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.divider { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+/* alcance */
+.alcance { padding-block: 72px; }
+.alcance h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); max-width: 20em; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+.col { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
+.col h3 { font-size: 20px; margin-bottom: 14px; }
+.col ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: var(--muted); }
+.col.is-no ul { color: var(--muted); }
+
+/* contacto */
+.contact { padding-block: 72px; }
+.contact h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); max-width: 16em; }
+.contact p { color: var(--band-muted); margin-top: 16px; max-width: 34em; font-size: 1.08rem; }
+.contact-data a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
+    .contact-data { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px 36px; font-family: var(--font-body); font-size: 1.1rem; font-weight: 600; color: var(--accent-band); }
+footer { padding-block: 28px; font-size: 14px; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .hero, .feature, .feature.flip { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .feature.flip .copy { order: 0; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  .shots-pair { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-block: 16px 48px; }
+  .feature { padding-block: 44px; }
+}
+
+</style>
 </head>
 <body>
-  <main>
-    <img class="logo" src="https://webartetech.com/brand/isotipo.png" alt="WebArte-Tech">
-    <span class="etiqueta">PRÓXIMAMENTE</span>
-    <h1>KINEXA</h1>
-    <p class="lema">Gestión para consultorios de kinesiología</p>
-    <p class="texto">Pacientes, turnos, sesiones y evolución clínica, organizados para el día a día del consultorio. Estamos terminando los últimos detalles. Si querés saber más o recibir novedades, escribinos.</p>
-    <div class="acciones">
-      <a class="boton primario" href="mailto:kinexa@webartetech.com?subject=Consulta%20KINEXA">kinexa@webartetech.com</a>
-      <a class="boton secundario" href="https://webartetech.com/">Conocé WebArte-Tech</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#17394d"/><circle cx="32" cy="32" r="21" fill="#4c7a72"/><text x="32" y="42.5" text-anchor="middle" font-family="Fraunces,serif" font-weight="700" font-size="29" fill="#fff">K</text></svg>KINEXA</a>
+    <nav aria-label="Secciones">
+      <a href="#funciones">Funciones</a>
+      <a href="#recorrido">Recorrido</a>
+      <a href="#alcance">Alcance</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div>
+      <p class="eyebrow">Gestión para consultorios de kinesiología</p>
+      <h1>Tu consultorio, en orden.</h1>
+      <p class="lead">Agenda compartida, órdenes con su cupo de sesiones, evolución clínica e informes de facturación por prestador, en un solo lugar. Hecho para kinesiólogos.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#contacto">Pedir una demo</a>
+        <a class="btn ghost" href="#funciones">Ver funciones</a>
+      </div>
+      <p class="demo-note">Las pantallas muestran datos de demostración ficticios.</p>
     </div>
-    <footer>KINEXA · Desarrollado por <a href="https://webartetech.com/">WebArte-Tech</a> · Argentina</footer>
-  </main>
-</body>
-</html>
+    <img class="shot" src="img/00.jpg" width="1600" height="1200" alt="Pantalla de sesiones de KINEXA con el registro de asistencia, la orden vinculada y las prácticas realizadas">
+  </section>
+</div>
+
+<section class="band circuito" aria-labelledby="t-circuito">
+  <div class="wrap">
+    <p class="eyebrow">El circuito</p>
+    <h2 id="t-circuito">De la orden al informe, sin cargar el dato dos veces</h2>
+    <ol class="steps">
+      <li><strong>Paciente</strong><span>Datos, cobertura y diagnóstico</span></li>
+      <li><strong>Turno</strong><span>Agenda con estados</span></li>
+      <li><strong>Orden</strong><span>Cupo de sesiones autorizado</span></li>
+      <li><strong>Sesión</strong><span>Asistencia y prácticas realizadas</span></li>
+      <li><strong>Evolución</strong><span>Nota clínica de cada sesión</span></li>
+      <li><strong>Informe</strong><span>PDF de evolución y de facturación</span></li>
+    </ol>
+  </div>
+</section>
+
+<div class="wrap" id="funciones">
+  <article class="feature">
+    <div class="copy">
+      <p class="eyebrow">Agenda</p>
+      <h2>El día del consultorio, de un vistazo</h2>
+      <p>Los turnos de la semana con su horario, paciente y estado. Cargar un turno lleva pocos clics y cancelarlo, uno.</p>
+      <ul>
+        <li>Turnos por rango de fechas</li>
+        <li>Estados: pendiente, confirmado y cancelado</li>
+      </ul>
+    </div>
+    <img class="shot" src="img/01.jpg" width="1600" height="1200" alt="Agenda de KINEXA con los turnos de la semana" loading="lazy">
+  </article>
+  <hr class="divider">
+
+  <article class="feature flip">
+    <div class="copy">
+      <p class="eyebrow">Órdenes y tratamientos</p>
+      <h2>El cupo de sesiones, siempre a la vista</h2>
+      <p>Cada orden indica cuántas sesiones autorizó. KINEXA cuenta las sesiones realmente realizadas y calcula las que quedan.</p>
+      <ul>
+        <li>Indicadas, realizadas y restantes se calculan solas</li>
+        <li>Cada sesión se vincula a su orden</li>
+        <li>Estado de la orden: activa, completa o suspendida</li>
+      </ul>
+    </div>
+    <img class="shot" src="img/02.jpg" width="1600" height="733" alt="Pestaña de órdenes de un paciente con una orden completa de 15 sobre 15 sesiones" loading="lazy">
+  </article>
+  <hr class="divider">
+
+  <article class="feature">
+    <div class="copy">
+      <p class="eyebrow">Sesiones y evolución</p>
+      <h2>Cada sesión, completa en un solo lugar</h2>
+      <p>La asistencia, la evolución clínica y las prácticas realizadas quedan unidas a la misma sesión.</p>
+      <ul>
+        <li>La evolución siempre pertenece a una sesión real</li>
+        <li>Las prácticas toman el código y el valor del prestador</li>
+        <li>Lo registrado no cambia si después se modifica un arancel</li>
+      </ul>
+    </div>
+    <img class="shot" src="img/03.jpg" width="1600" height="1200" alt="Pestaña de evolución clínica de un paciente con el historial de evoluciones" loading="lazy">
+  </article>
+  <hr class="divider">
+
+  <article class="feature flip">
+    <div class="copy">
+      <p class="eyebrow">Prestadores y nomenclador</p>
+      <h2>Cada prestador, su propio nomenclador</h2>
+      <p>Obras sociales, prepagas y atención particular, cada una con sus códigos, valores y fechas de vigencia.</p>
+      <ul>
+        <li>Códigos y valores por práctica</li>
+        <li>Vigencias para registrar cambios de arancel</li>
+      </ul>
+    </div>
+    <img class="shot" src="img/04.jpg" width="1600" height="733" alt="Listado de prestadores: Particular, Obra Social Demo y Prepaga Demo" loading="lazy">
+  </article>
+  <hr class="divider">
+
+  <article class="feature">
+    <div class="copy">
+      <p class="eyebrow">Informes</p>
+      <h2>Informes en PDF, listos para presentar</h2>
+      <p>El informe de facturación suma las prácticas con su código, cantidad y valor. También se genera el informe de evolución clínica.</p>
+      <ul>
+        <li>Por paciente y por período, o todas las prestaciones</li>
+        <li>Se abre o se descarga como PDF</li>
+      </ul>
+    </div>
+    <div class="shots-pair">
+      <img class="shot" src="img/05.jpg" width="1600" height="733" alt="Pestaña de informes con el informe de facturación generado" loading="lazy">
+      <img class="shot" src="img/06.jpg" width="1240" height="704" alt="Informe de facturación en PDF con códigos, cantidades, valores y total" loading="lazy">
+    </div>
+  </article>
+</div>
+
+<div class="wrap alcance" id="alcance">
+  <p class="eyebrow">Alcance de KINEXA 1.0</p>
+  <h2>Pensado para el consultorio, con un alcance claro</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>Incluye</h3>
+      <ul>
+        <li>Pacientes, agenda, órdenes, sesiones y evolución clínica</li>
+        <li>Prestadores y nomenclador con vigencias</li>
+        <li>Informes en PDF de evolución y de facturación</li>
+        <li>Acceso con usuario y contraseña: profesional y recepción, cada uno con sus permisos</li>
+        <li>Instalador para Windows, con copias de seguridad</li>
+      </ul>
+    </div>
+    <div class="col is-no">
+      <h3>Todavía no incluye</h3>
+      <ul>
+        <li>Cobranzas ni emisión de comprobantes</li>
+        <li>Importación de pacientes desde planillas</li>
+        <li>Acceso desde la nube</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<section class="video-sec" id="recorrido" aria-labelledby="t-video">
+  <div class="wrap">
+    <p class="eyebrow">Recorrido</p>
+    <h2 id="t-video">Mirá KINEXA funcionando, en poco más de un minuto</h2>
+    <p class="lead">Del turno al informe de facturación, con datos de demostración ficticios.</p>
+    <video controls preload="metadata" poster="media/poster.jpg" playsinline><source src="media/kinexa-recorrido.mp4" type="video/mp4">Tu navegador no puede reproducir este video. <a href="media/kinexa-recorrido.mp4">Descargalo</a>.</video>
+    <div class="dl"><a class="btn ghost" href="media/KINEXA-folleto.pdf" download>Descargar el folleto (PDF)</a></div>
+  </div>
+</section>
+
+<section class="band contact" id="contacto">
+  <div class="wrap">
+    <p class="eyebrow">Próximo paso</p>
+    <h2>Probá KINEXA con datos de demostración</h2>
+    <p>Te mostramos el circuito completo funcionando, de la orden al informe, y definimos juntos cómo instalarlo en tu consultorio.</p>
+    <div class="contact-data">
+      <span>Romina Massa</span>
+      <span><a href="https://wa.me/5491138512705">WhatsApp +54 9 11 3851-2705</a></span>
+      <span><a href="mailto:kinexa@webartetech.com">kinexa@webartetech.com</a></span>
+      <span><a href="https://kinexa.webartetech.com">kinexa.webartetech.com</a></span>
+    </div>
+    <div class="cta-row">
+      <a class="btn primary" href="https://wa.me/5491138512705?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20KINEXA">Escribir por WhatsApp</a>
+      <a class="btn ghost" href="mailto:kinexa@webartetech.com?subject=Demo%20de%20KINEXA">Enviar un mail</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>KINEXA · WebArte-Tech · Todas las pantallas muestran datos de demostración ficticios.</footer>
+</div>
+
+</body></html>
