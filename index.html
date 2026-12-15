@@ -125,6 +125,17 @@ footer { padding-block: 28px; font-size: 14px; color: var(--muted); }
   .feature { padding-block: 44px; }
 }
 
+
+/* licencia */
+.licencia{padding-block:72px}.licencia h2{font-size:clamp(1.7rem,3vw,2.3rem);max-width:22em}.licencia .lead{color:var(--muted);margin-top:14px;max-width:40em}
+.puntos{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.puntos li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15.5px;color:var(--muted)}.puntos strong{display:block;font-family:var(--font-head);color:var(--fg);font-size:18px;margin-bottom:4px}
+.precios{width:100%;border-collapse:collapse;margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:16px}
+.precios th,.precios td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}.precios th{background:var(--accent-soft);font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.precios .num{text-align:right;white-space:nowrap}.precios s{color:var(--muted)}.precios .lanza{font-weight:700;color:var(--fg)}
+.precios small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.nota-precios{font-size:14.5px;color:var(--muted);margin-top:14px;max-width:48em}
+@media(max-width:640px){.precios th,.precios td{padding:10px 8px}.precios{font-size:15px}.precios .num{width:74px}.precios th{font-size:12px;letter-spacing:0}}
 </style>
 </head>
 <body>
@@ -135,6 +146,7 @@ footer { padding-block: 28px; font-size: 14px; color: var(--muted); }
       <a href="#funciones">Funciones</a>
       <a href="#recorrido">Recorrido</a>
       <a href="#alcance">Alcance</a>
+      <a href="#licencia">Licencia</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </header>
@@ -256,19 +268,42 @@ footer { padding-block: 28px; font-size: 14px; color: var(--muted); }
         <li>Prestadores y nomenclador con vigencias</li>
         <li>Informes en PDF de evolución y de facturación</li>
         <li>Acceso con usuario y contraseña: profesional y recepción, cada uno con sus permisos</li>
-        <li>Instalador para Windows, con copias de seguridad</li>
+        <li>Instalador para Windows, con copias de seguridad automáticas</li>
+        <li>Exportación de todos tus datos a Excel e importación desde una planilla</li>
+        <li>Funciona sin Internet: los datos quedan en tu equipo</li>
       </ul>
     </div>
     <div class="col is-no">
       <h3>Todavía no incluye</h3>
       <ul>
         <li>Cobranzas ni emisión de comprobantes</li>
-        <li>Importación de pacientes desde planillas</li>
         <li>Acceso desde la nube</li>
       </ul>
     </div>
   </div>
 </div>
+
+<section class="wrap licencia" id="licencia" aria-labelledby="t-lic">
+  <p class="eyebrow">Licencia y precios</p>
+  <h2 id="t-lic">Un pago único, sin abonos mensuales</h2>
+  <p class="lead">KINEXA se compra una sola vez y se activa en el equipo de tu consultorio. Podés probarlo 15 días antes de activarlo.</p>
+  <ul class="puntos">
+    <li><strong>Licencia perpetua</strong>Por sede, con usuarios ilimitados. Sin abonos mensuales ni anuales.</li>
+    <li><strong>Sin Internet</strong>Se activa sin conexión y tus datos clínicos quedan en tu equipo.</li>
+    <li><strong>Primer año incluido</strong>Soporte técnico sobre el funcionamiento, correcciones y mejoras menores.</li>
+    <li><strong>Tus datos son tuyos</strong>Exportá todo a Excel cuando quieras. Si termina la prueba sin activar, queda en solo lectura y podés exportar.</li>
+  </ul>
+  <p class="nota-precios" style="margin-top:30px">Precios en dólares (USD).</p>
+  <table class="precios" style="margin-top:10px">
+    <thead><tr><th>Modalidad</th><th class="num">Lista</th><th class="num">Lanzamiento</th></tr></thead>
+    <tbody>
+      <tr><td>Instalación remota<small>1 sede, usuarios ilimitados, instalación remota de 1 hora</small></td><td class="num"><s>600</s></td><td class="num lanza">400</td></tr>
+      <tr><td>Instalación presencial<small>En tu consultorio, 2 horas de trabajo. Viáticos a convenir</small></td><td class="num"><s>700</s></td><td class="num lanza">500</td></tr>
+      <tr><td>Autoinstalable<small>Te entregamos el instalador y lo instalás por tu cuenta</small></td><td class="num"><s>780</s></td><td class="num lanza">520</td></tr>
+    </tbody>
+  </table>
+  <p class="nota-precios">Precio de lanzamiento para las primeras 10 licencias o hasta el 31/03/2027, lo que ocurra primero. Segunda sede: 50% del precio de lista. Cambio de equipo: USD 150. Soporte después del primer año: USD 50 por hora, con presupuesto previo. El pago es por transferencia bancaria, en dólares o en pesos al dólar oficial (Banco Nación, vendedor) del día de pago, o con link de Mercado Pago, que tiene un recargo del 15%. Emitimos factura como monotributista.</p>
+</section>
 
 <section class="video-sec" id="recorrido" aria-labelledby="t-video">
   <div class="wrap">
@@ -283,8 +318,8 @@ footer { padding-block: 28px; font-size: 14px; color: var(--muted); }
 <section class="band contact" id="contacto">
   <div class="wrap">
     <p class="eyebrow">Próximo paso</p>
-    <h2>Probá KINEXA con datos de demostración</h2>
-    <p>Te mostramos el circuito completo funcionando, de la orden al informe, y definimos juntos cómo instalarlo en tu consultorio.</p>
+    <h2>Probá KINEXA 15 días en tu consultorio</h2>
+    <p>Te mostramos el circuito completo funcionando, de la orden al informe, y definimos juntos cómo instalarlo. Escribinos y coordinamos una demo.</p>
     <div class="contact-data">
       <span>Romina Massa</span>
       <span><a href="https://wa.me/5491138512705">WhatsApp +54 9 11 3851-2705</a></span>
